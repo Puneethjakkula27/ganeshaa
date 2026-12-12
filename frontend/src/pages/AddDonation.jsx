@@ -53,6 +53,9 @@ export default function AddDonation() {
           onClick={() => setSaved(null)}
           className="w-full bg-orange-600 text-white rounded-xl p-3 text-lg font-semibold"
         >
+                <Link to={"/receipt/" + saved._id} className="block bg-green-600 text-white rounded-xl p-3 text-lg font-semibold">
+          View and share receipt
+        </Link>
           Add another donation
         </button>
         <Link to="/donations" className="block text-orange-600 py-2">
@@ -135,4 +138,4 @@ export default function AddDonation() {
       </button>
     </form>
   );
-}
+} 

@@ -17,6 +17,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", require("./routes/authRoutes"));
 app.use("/api/users", require("./routes/userRoutes"));
 app.use("/api/donations", require("./routes/donationRoutes"));
+app.use("/api/settlements", require("./routes/settlementRoutes"));
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {

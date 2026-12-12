@@ -103,3 +103,18 @@ exports.listDonations = async (req, res) => {
     res.status(500).json({ message: "Server error" });
   }
 };
+exports.getDonation = async (req, res) => {
+  try {
+    if (!mongoose.isValidObjectId(req.params.id)) {
+      return res.status(404).json({ message: "Donation not found" });
+    }
+    const donation = await Donation.findById(req.params.id).populate("collectedBy", "name");
+    if (!donation) {
+      return res.status(404).json({ message: "Donation not found" });
+    }
+    res.json(donation);
+  } catch (error) {
+    console.error("GET DONATION ERROR:", error.message);
+    res.status(500).json({ message: "Server error" });
+  }
+};

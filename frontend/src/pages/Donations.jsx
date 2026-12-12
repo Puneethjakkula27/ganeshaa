@@ -69,7 +69,9 @@ export default function Donations() {
             </div>
             <p className="text-lg font-bold">{formatRupees(d.amount)}</p>
           </div>
-          <p className="text-sm font-mono mt-1">{d.receiptNumber}</p>
+            <Link to={"/receipt/" + d._id} className="text-sm font-mono mt-1 text-orange-600 underline block">
+            {d.receiptNumber}
+          </Link>
           <p className="text-xs text-gray-500 mt-1">
             {d.paymentMethod.toUpperCase()} · {formatDateTime(d.createdAt)} · by{" "}
             {d.collectedBy?.name}
