@@ -29,9 +29,15 @@ export default function Layout() {
         <Outlet />
       </main>
 
-      <nav className="fixed bottom-0 left-0 right-0 bg-white border-t flex">
+        <nav className="fixed bottom-0 left-0 right-0 bg-white border-t flex">
         <NavLink to="/" end className={linkClass}>
-          Dashboard
+          Home
+        </NavLink>
+        <NavLink to="/donations" end className={linkClass}>
+          Donations
+        </NavLink>
+        <NavLink to="/donations/new" className={linkClass}>
+          + Add
         </NavLink>
         {user.role === "superadmin" && (
           <NavLink to="/admins" className={linkClass}>
